@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>메디게이트 개원플랫폼 — 기능 우선순위</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F6F2;
+  --surface: #FFFFFF;
+  --surface2: #F0EEE8;
+  --border: #E2DFD6;
+  --text-primary: #1A1916;
+  --text-secondary: #6B6860;
+  --text-muted: #9C9A95;
+  --p1: #C0392B;
+  --p1-bg: #FDF1F0;
+  --p1-border: #F5C6C2;
+  --p2: #A0522D;
+  --p2-bg: #FDF5EF;
+  --p2-border: #F0D5C0;
+  --p3: #5A6475;
+  --p3-bg: #F2F4F7;
+  --p3-border: #D0D5DF;
+  --cat-blue: #1A4FA0;
+  --cat-blue-bg: #EEF3FC;
+  --cat-teal: #0D6B4F;
+  --cat-teal-bg: #E8F5F0;
+  --cat-purple: #5B3FA0;
+  --cat-purple-bg: #F0ECFC;
+  --cat-amber: #8B5E00;
+  --cat-amber-bg: #FBF4E0;
+  --cat-coral: #A03020;
+  --cat-coral-bg: #FDF0ED;
+  --cat-gray: #445060;
+  --cat-gray-bg: #EEF0F4;
+  --new-color: #1A4FA0;
+  --new-bg: #EEF3FC;
+  --enhance-color: #0D6B4F;
+  --enhance-bg: #E8F5F0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+.header {
+  background: var(--text-primary);
+  color: #fff;
+  padding: 40px 48px 36px;
+}
+.header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.brand {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.3;
+}
+.header-meta {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  font-family: 'DM Mono', monospace;
+  text-align: right;
+  line-height: 1.8;
+}
+.header-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  max-width: 560px;
+  line-height: 1.7;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 18px;
+}
+
+/* ── Summary ── */
+.summary-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 48px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.sum-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sum-count {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: 'DM Mono', monospace;
+  line-height: 1;
+}
+.sum-count.n1 { color: var(--p1); }
+.sum-count.n2 { color: var(--p2); }
+.sum-count.n3 { color: var(--p3); }
+.sum-label { font-size: 12px; color: var(--text-secondary); line-height: 1.4; }
+.sum-divider { width: 1px; height: 36px; background: var(--border); }
+
+/* ── Controls ── */
+.controls {
+  padding: 16px 48px;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.controls-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: 'DM Mono', monospace;
+  margin-right: 4px;
+}
+.filter-btn {
+  font-size: 12px;
+  font-family: 'Noto Sans KR', sans-serif;
+  padding: 5px 14px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-weight: 400;
+}
+.filter-btn:hover { border-color: var(--text-secondary); color: var(--text-primary); }
+.filter-btn.active {
+  background: var(--text-primary);
+  color: #fff;
+  border-color: var(--text-primary);
+  font-weight: 500;
+}
+.filter-sep { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+
+/* ── Content ── */
+.content { padding: 32px 48px 64px; }
+
+.section { margin-bottom: 40px; }
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--border);
+}
+.cat-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+.section-count {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: 'DM Mono', monospace;
+  margin-left: auto;
+}
+
+/* ── Cards ── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  transition: box-shadow 0.2s, transform 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+}
+.card.p1::before { background: var(--p1); }
+.card.p2::before { background: var(--p2); }
+.card.p3::before { background: var(--p3); }
+.card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); transform: translateY(-1px); }
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+.pri-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.02em;
+}
+.pri-badge.b1 { background: var(--p1-bg); color: var(--p1); border: 1px solid var(--p1-border); }
+.pri-badge.b2 { background: var(--p2-bg); color: var(--p2); border: 1px solid var(--p2-border); }
+.pri-badge.b3 { background: var(--p3-bg); color: var(--p3); border: 1px solid var(--p3-border); }
+
+.card-body {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+.tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+.tag {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+.tag-new { background: var(--new-bg); color: var(--new-color); }
+.tag-enhance { background: var(--enhance-bg); color: var(--enhance-color); }
+
+.reason {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.reason-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 3px;
+}
+
+/* ── Empty ── */
+.empty {
+  text-align: center;
+  padding: 48px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* ── Legend ── */
+.legend-bar {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 16px 48px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary); }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── Footer ── */
+.footer {
+  background: var(--text-primary);
+  padding: 24px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-left { font-size: 11px; color: rgba(255,255,255,0.35); }
+.footer-right { font-size: 11px; font-family: 'DM Mono', monospace; color: rgba(255,255,255,0.25); }
+
+/* ── FAB ── */
+.fab {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  background: var(--text-primary);
+  color: #fff;
+  border: none;
+  border-radius: 99px;
+  padding: 14px 24px;
+  font-size: 14px;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.22);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.fab:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.28); }
+
+/* ── Modal ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 300;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--surface);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+.modal-header {
+  padding: 24px 28px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.modal-title { font-size: 16px; font-weight: 700; }
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--text-muted);
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+.modal-close:hover { color: var(--text-primary); background: var(--surface2); }
+.modal-body { padding: 20px 28px 28px; }
+.form-row { margin-bottom: 16px; }
+.form-row label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.form-row input,
+.form-row select,
+.form-row textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: 'Noto Sans KR', sans-serif;
+  color: var(--text-primary);
+  background: var(--bg);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus { border-color: var(--text-secondary); background: #fff; }
+.form-row textarea { resize: vertical; min-height: 72px; line-height: 1.65; }
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.form-row-2 label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.form-row-2 select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: 'Noto Sans KR', sans-serif;
+  color: var(--text-primary);
+  background: var(--bg);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.form-row-2 select:focus { border-color: var(--text-secondary); background: #fff; }
+.form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+}
+.btn-cancel {
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: none;
+  font-size: 13px;
+  font-family: 'Noto Sans KR', sans-serif;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: border-color 0.15s;
+}
+.btn-cancel:hover { border-color: var(--text-secondary); }
+.btn-submit {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 8px;
+  background: var(--text-primary);
+  color: #fff;
+  font-size: 13px;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.btn-submit:hover { opacity: 0.82; }
+.tag-user { background: #FFF8E0; color: #8B6800; }
+.card-delete {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1;
+  padding: 3px 5px;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s, background 0.15s;
+}
+.card.user-card:hover .card-delete { opacity: 1; }
+.card-delete:hover { color: var(--p1); background: var(--p1-bg); }
+
+/* ── Print ── */
+@media print {
+  .controls { position: static; }
+  .card:hover { box-shadow: none; transform: none; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .header { padding: 28px 20px 24px; }
+  .header h1 { font-size: 20px; }
+  .summary-bar { padding: 16px 20px; gap: 20px; }
+  .controls { padding: 12px 20px; }
+  .content { padding: 20px 20px 48px; }
+  .legend-bar { padding: 14px 20px; }
+  .footer { padding: 18px 20px; }
+  .cards { grid-template-columns: 1fr; }
+  .header-meta { display: none; }
+}
+
+/* ── Animation ── */
+.card { animation: fadeUp 0.25s ease both; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="brand">Medigate · Internal Planning</div>
+      <h1>개원플랫폼 기능 우선순위</h1>
+    </div>
+    <div class="header-meta">
+      옵션 B-0 &nbsp;·&nbsp; 매칭 마켓플레이스<br>
+      기준일: 2026. 04.<br>
+      대상: 기획 / 개발 / 영업
+    </div>
+  </div>
+  <div class="header-desc">
+    유료 입점료 기반 마켓플레이스 플랫폼 확장을 위한 전체 기능 목록입니다.
+    의사↔업체 매칭, 업체 간 네트워킹, 콘텐츠·정보 6개 영역 총 31개 기능을
+    플랫폼 확장 관점에서 1·2·3순위로 분류하였습니다.
+  </div>
+</div>
+
+<!-- Summary -->
+<div class="summary-bar">
+  <div class="sum-item">
+    <div class="sum-count n1" id="cnt1">—</div>
+    <div class="sum-label">1순위<br>즉시 필수</div>
+  </div>
+  <div class="sum-divider"></div>
+  <div class="sum-item">
+    <div class="sum-count n2" id="cnt2">—</div>
+    <div class="sum-label">2순위<br>조기 확장</div>
+  </div>
+  <div class="sum-divider"></div>
+  <div class="sum-item">
+    <div class="sum-count n3" id="cnt3">—</div>
+    <div class="sum-label">3순위<br>성숙기 고도화</div>
+  </div>
+  <div class="sum-divider"></div>
+  <div class="sum-item">
+    <div class="sum-count" style="color:var(--text-secondary)" id="cntTotal">—</div>
+    <div class="sum-label">전체<br>기능 수</div>
+  </div>
+</div>
+
+<!-- Controls -->
+<div class="controls">
+  <span class="controls-label">FILTER</span>
+  <button class="filter-btn active" onclick="filterAll(this)">전체</button>
+  <button class="filter-btn" onclick="filterPri(1,this)">1순위</button>
+  <button class="filter-btn" onclick="filterPri(2,this)">2순위</button>
+  <button class="filter-btn" onclick="filterPri(3,this)">3순위</button>
+  <div class="filter-sep"></div>
+  <button class="filter-btn" onclick="filterCat('doctor',this)">의사 경험</button>
+  <button class="filter-btn" onclick="filterCat('vendor',this)">입점업체</button>
+  <button class="filter-btn" onclick="filterCat('network',this)">업체 네트워킹</button>
+  <button class="filter-btn" onclick="filterCat('matching',this)">매칭·연결</button>
+  <button class="filter-btn" onclick="filterCat('content',this)">콘텐츠·정보</button>
+  <button class="filter-btn" onclick="filterCat('platform',this)">플랫폼 운영</button>
+</div>
+
+<!-- Legend -->
+<div class="legend-bar">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--p1)"></div>1순위 — 플랫폼 작동의 전제조건</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--p2)"></div>2순위 — 업체 유치·유지 강화</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--p3)"></div>3순위 — 생태계 성숙 후 효과 극대화</div>
+  <div style="margin-left:auto;display:flex;gap:12px">
+    <div class="legend-item"><span class="tag tag-new" style="font-size:11px">신규</span>신규 기능</div>
+    <div class="legend-item"><span class="tag tag-enhance" style="font-size:11px">고도화</span>기존 기능 개선</div>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="content" id="board"></div>
+
+<!-- Footer -->
+<div class="footer">
+  <div class="footer-left">메디게이트 개원플랫폼 개편 기획팀 &nbsp;·&nbsp; 내부 실무팀 공유용</div>
+  <div class="footer-right">CONFIDENTIAL &nbsp;·&nbsp; 2026.04</div>
+</div>
+
+<!-- FAB -->
+<button class="fab" onclick="openModal()">
+  <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M7.5 1v13M1 7.5h13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  기능 등록
+</button>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">신규 기능 등록</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="featureForm" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <label>기능명 *</label>
+          <input type="text" id="f-title" placeholder="예: 개원 상담 예약 캘린더" required>
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label>카테고리 *</label>
+            <select id="f-cat" required>
+              <option value="">선택</option>
+              <option value="doctor">의사 경험</option>
+              <option value="vendor">입점업체</option>
+              <option value="network">업체 네트워킹</option>
+              <option value="matching">매칭·연결</option>
+              <option value="content">콘텐츠·정보</option>
+              <option value="platform">플랫폼 운영</option>
+            </select>
+          </div>
+          <div>
+            <label>우선순위 *</label>
+            <select id="f-pri" required>
+              <option value="">선택</option>
+              <option value="1">1순위 — 즉시 필수</option>
+              <option value="2">2순위 — 조기 확장</option>
+              <option value="3">3순위 — 성숙기 고도화</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>유형 *</label>
+          <select id="f-type" required>
+            <option value="">선택</option>
+            <option value="new">신규</option>
+            <option value="enhance">고도화</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>기능 설명 *</label>
+          <textarea id="f-body" placeholder="기능의 주요 내용과 세부 사항을 입력하세요." required></textarea>
+        </div>
+        <div class="form-row">
+          <label>우선순위 근거 *</label>
+          <textarea id="f-reason" placeholder="이 기능이 해당 우선순위인 이유를 설명하세요." required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" onclick="closeModal()">취소</button>
+          <button type="submit" class="btn-submit">등록하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+const BASE_DATA = [
+  {cat:'doctor', title:'개원 프로필 설정', pri:1, type:'enhance',
+   body:'진료과·개원 예정지·시기·규모·자금 조달 방식 입력. 입력값 기반으로 맞춤 업체 추천 트리거.',
+   reason:'매칭 정확도의 출발점. 프로필 없이는 AI 추천·업체 매칭 불가'},
+  {cat:'doctor', title:'개원 체크리스트', pri:1, type:'new',
+   body:'6단계 단계별 인터랙티브 체크리스트. 진행 현황 시각화, 미완료 항목 알림, 단계별 관련 업체 자동 연결.',
+   reason:'개원 전 과정에 걸친 재방문 유도 장치. 각 단계에서 관련 업체 노출 퍼널 역할'},
+  {cat:'doctor', title:'견적 요청 기능 (의사)', pri:1, type:'new',
+   body:'조건 입력 시 복수 업체에 동시 견적 요청 발송. 24시간 응답 기준 품질 관리.',
+   reason:'의사가 플랫폼을 쓰는 핵심 이유. 견적 요청이 없으면 매칭 플로우 성립 불가'},
+  {cat:'doctor', title:'업체 리뷰·평점', pri:2, type:'new',
+   body:'실제 계약 의사만 작성 가능한 검증된 리뷰. 카테고리별 평점, 재계약 의향 지표 포함.',
+   reason:'초기엔 데이터 부족. 거래 누적 후 신뢰 기반 선택 도구로 성장'},
+  {cat:'doctor', title:'관심 업체 저장·비교', pri:2, type:'new',
+   body:'업체 즐겨찾기 및 최대 3개 동시 비교. 서비스 범위·가격·리뷰·응답속도 항목 비교표 자동 생성.',
+   reason:'탐색 경험 향상으로 전환율 제고. 필수는 아니나 UX 완성도에 기여'},
+  {cat:'doctor', title:'맞춤 알림 서비스', pri:2, type:'new',
+   body:'관심 지역 양도물건 신규 등록, 업체 프로모션, 개원 단계별 할 일 알림. 카카오톡·앱 푸시 연동.',
+   reason:'재방문률 제고 핵심 수단. 알림 인프라 구축 후 효과 발생'},
+  {cat:'doctor', title:'BEP 시뮬레이터', pri:3, type:'new',
+   body:'의사수·진료과·지역 입력 시 예상 매출·비용·손익분기점 산출. 대출 조건 비교 연동.',
+   reason:'차별화 콘텐츠이나 데이터 정확도 확보 선행 필요. 성숙기에 강점'},
+
+  {cat:'vendor', title:'업체 프로필 고도화', pri:1, type:'enhance',
+   body:'서비스 소개·포트폴리오(사진·영상)·가격 정책·대응 가능 지역·진료과 상세 설정.',
+   reason:'입점업체의 첫인상. 프로필 품질이 낮으면 의사의 문의 전환율 하락'},
+  {cat:'vendor', title:'입점업체 대시보드', pri:1, type:'new',
+   body:'프로필 조회수·문의 전환율·포스트 성과 통계·경쟁업체 대비 지표 확인.',
+   reason:'업체가 입점료를 납부하는 ROI 근거. 대시보드 없이는 재계약률 저하'},
+  {cat:'vendor', title:'포스트 셀프 등록', pri:1, type:'enhance',
+   body:'업체 직접 전문 콘텐츠 등록. 사진·영상 첨부, 개원 단계 태그 연동, AI 초안 작성 지원.',
+   reason:'콘텐츠 공급을 업체에 위임 → 플랫폼 트래픽 증대. Standard 입점의 핵심 기능'},
+  {cat:'vendor', title:'견적·제안서 기능', pri:1, type:'new',
+   body:'표준 견적서 양식 제공. 의사 요청 조건 확인 후 맞춤 제안서 작성·발송·이력 관리.',
+   reason:'매칭 플로우의 핵심 단계. 견적 발송 없이는 계약 전환 불가'},
+  {cat:'vendor', title:'프리미엄 노출 관리', pri:2, type:'enhance',
+   body:'TOP 노출·메인 배너·추천 리스트 상품 구매. 노출 성과 실시간 확인, 자동 갱신 옵션.',
+   reason:'입점료 외 2차 수익원. 업체 대시보드 구축 후 성과 기반 판매 가능'},
+  {cat:'vendor', title:'리드 관리 CRM', pri:2, type:'new',
+   body:'수신된 문의·상담 요청 현황판. 접수→상담→견적→계약 단계별 진행 상태 관리, 후속 알림.',
+   reason:'업체 운영 편의성 향상 → 재계약률 제고. 기본 메시지 기능 안정화 후 구축'},
+
+  {cat:'network', title:'파트너 디렉토리 검색', pri:1, type:'new',
+   body:'카테고리·지역·전문과 필터로 타 입점업체 검색. 협업 희망 조건 확인 후 연락하기.',
+   reason:'업체 네트워킹의 기반 인프라. 이것 없이는 나머지 네트워킹 기능 작동 불가'},
+  {cat:'network', title:'업체 간 1:1 메시지', pri:1, type:'new',
+   body:'입점업체 전용 메시징 채널. 협업 제안·레퍼럴 논의·공동 영업 조율. 대화 이력 보관.',
+   reason:'디렉토리 검색 후 실제 연결 수단. 플랫폼 체류 시간 증대 직결'},
+  {cat:'matching', title:'플랫폼 내 상담 채널', pri:1, type:'new',
+   body:'의사-업체 간 인앱 메시지. 상담 내용 기록, 파일 공유(견적서·계약서), 카카오톡 알림 연동.',
+   reason:'매칭 이후 계약까지의 핵심 연결 고리. 외부 이탈 방지'},
+  {cat:'matching', title:'AI 추천 매칭', pri:2, type:'new',
+   body:'개원 프로필·체크리스트 단계 기반 적합 업체 자동 추천. 지역·진료과·예산·시기 종합 반영.',
+   reason:'개인화 추천은 데이터 축적 선행 필요. 프로필·행동 로그 6개월 후 정확도 확보'},
+  {cat:'matching', title:'상담 예약 스케줄러', pri:3, type:'new',
+   body:'업체 가용 일정 노출, 원하는 시간 예약. 일정 확정 시 양측 알림, 미팅 전 자료 사전 공유.',
+   reason:'편의 기능. 기본 상담 채널 안정화 후 확장'},
+
+  {cat:'content', title:'개원 Q&A 고도화', pri:1, type:'enhance',
+   body:'AI 유사 질문 분석·요약 제공. 카테고리 중복 태그, 견적 요청 질문 추가, 의사 간 소통 채널.',
+   reason:'트래픽 유입의 핵심 콘텐츠 자산. Q&A 품질이 초기 의사 유입을 결정'},
+  {cat:'content', title:'개원 매거진', pri:1, type:'new',
+   body:'로그인 전 노출 콘텐츠 허브. 메디게이트 자체 제작 + 업체 기고 포스트, 개원 단계별 추천.',
+   reason:'비로그인 트래픽 확보 수단. SEO 기반 유입 → 회원 전환 퍼널'},
+  {cat:'content', title:'개원 입지 리포트 고도화', pri:1, type:'enhance',
+   body:'월정액제 전환(59,000원/월). 관심 지역 변동 알림, 경쟁 병원 개폐업 실시간 업데이트.',
+   reason:'현재 유일한 유료 의사 과금 모델. 월정액 전환으로 ARPU·예측 수익 향상'},
+  {cat:'content', title:'양도물건 실사리포트', pri:2, type:'new',
+   body:'컨설팅 업체 실사 결과 입력, 표준화 리포트 생성·판매. 매수자 유료 열람 (30만원/건).',
+   reason:'고단가 유료 상품. 컨설팅 입점업체 확보 및 실사 프로세스 구축 선행 필요'},
+  {cat:'content', title:'업체 인터뷰 콘텐츠', pri:3, type:'new',
+   body:'입점업체 제품 리뷰·담당자 인터뷰 영상. 메디게이트 편집팀 제작 (유료 콘텐츠 상품 가능).',
+   reason:'브랜딩·신뢰도 강화 효과. 편집 리소스 필요 — 플랫폼 안정화 후 진행'},
+  {cat:'content', title:'규제·법령 업데이트', pri:3, type:'new',
+   body:'근로기준법·세무 변경 사항 정기 알림. 개원 후 정기관리 항목 캘린더 연동.',
+   reason:'개원 후 락인 장치로 유효. 의사 재방문 습관 형성 목적 — 중기 도입 적합'},
+
+  {cat:'platform', title:'업체 인증·심사', pri:1, type:'enhance',
+   body:'사업자 등록증·실적 증빙 기반 입점 심사. 인증 배지 표시, 부정 리뷰·스팸 신고 관리.',
+   reason:'플랫폼 신뢰 기반. 인증 없는 업체 노출은 의사 이탈 원인'},
+  {cat:'platform', title:'의사 회원 인증 강화', pri:1, type:'enhance',
+   body:'면허번호 기반 의사 인증 체계 고도화. 개원 준비 의사 전용 기능 접근 권한 분리.',
+   reason:'의사 전용 플랫폼 포지셔닝의 신뢰 근거. 스팸·비의사 접근 차단'},
+  {cat:'platform', title:'입점 티어 구조', pri:2, type:'enhance',
+   body:'Basic(400만)/Standard(800만) 유지 + 네트워킹 활성 업체 대상 인센티브 티어 검토.',
+   reason:'수익 구조 설계의 핵심. 네트워킹 기능 출시 후 티어 혜택 연동 가능'},
+  {cat:'platform', title:'통합 데이터 파이프라인', pri:2, type:'new',
+   body:'4개 서비스 행동 로그 통합. 이탈 분석, A/B 테스트, 추천 알고리즘 학습 데이터 축적.',
+   reason:'AI 추천 정확도의 토대. 개발 초기부터 설계 필요하나 효과는 중기에 발현'},
+];
+
+const CAT_CONFIG = {
+  doctor:   { label:'의사 경험',     color:'var(--cat-blue)',   bg:'var(--cat-blue-bg)' },
+  vendor:   { label:'입점업체',      color:'var(--cat-teal)',   bg:'var(--cat-teal-bg)' },
+  network:  { label:'업체 네트워킹', color:'var(--cat-purple)', bg:'var(--cat-purple-bg)' },
+  matching: { label:'매칭·연결',     color:'var(--cat-amber)',  bg:'var(--cat-amber-bg)' },
+  content:  { label:'콘텐츠·정보',   color:'var(--cat-coral)',  bg:'var(--cat-coral-bg)' },
+  platform: { label:'플랫폼 운영',   color:'var(--cat-gray)',   bg:'var(--cat-gray-bg)' },
+};
+const CAT_ORDER = ['doctor','vendor','network','matching','content','platform'];
+const PRI_LABEL = {1:'1순위', 2:'2순위', 3:'3순위'};
+
+let USER_DATA = [];
+let DATA = [];
+let currentFilter = { type: 'all' };
+
+function loadUserData() {
+  try { USER_DATA = JSON.parse(localStorage.getItem('gaewon_features') || '[]'); }
+  catch(e) { USER_DATA = []; }
+  DATA = [...BASE_DATA, ...USER_DATA];
+}
+
+function saveUserData() {
+  localStorage.setItem('gaewon_features', JSON.stringify(USER_DATA));
+}
+
+function getFilteredData() {
+  if (currentFilter.type === 'pri') return DATA.filter(d => d.pri === currentFilter.value);
+  if (currentFilter.type === 'cat') return DATA.filter(d => d.cat === currentFilter.value);
+  return DATA;
+}
+
+function deleteUserCard(id) {
+  if (!confirm('이 기능 카드를 삭제하시겠습니까?')) return;
+  USER_DATA = USER_DATA.filter(d => d._id !== id);
+  saveUserData();
+  DATA = [...BASE_DATA, ...USER_DATA];
+  renderCards(getFilteredData());
+}
+
+function renderCards(items) {
+  const board = document.getElementById('board');
+  document.getElementById('cnt1').textContent = DATA.filter(d=>d.pri===1).length;
+  document.getElementById('cnt2').textContent = DATA.filter(d=>d.pri===2).length;
+  document.getElementById('cnt3').textContent = DATA.filter(d=>d.pri===3).length;
+  document.getElementById('cntTotal').textContent = DATA.length;
+
+  if (!items.length) {
+    board.innerHTML = '<div class="empty">해당 조건의 기능이 없습니다.</div>';
+    return;
+  }
+  const grouped = {};
+  CAT_ORDER.forEach(c => { grouped[c] = []; });
+  items.forEach(d => grouped[d.cat] && grouped[d.cat].push(d));
+
+  board.innerHTML = CAT_ORDER.filter(cat => grouped[cat].length > 0).map(cat => {
+    const cfg = CAT_CONFIG[cat];
+    const cards = grouped[cat];
+    return `
+      <div class="section">
+        <div class="section-header">
+          <span class="cat-badge" style="background:${cfg.bg};color:${cfg.color}">${cfg.label}</span>
+          <span class="section-count">${cards.length}개 기능</span>
+        </div>
+        <div class="cards">
+          ${cards.map((c,i) => `
+            <div class="card p${c.pri}${c._user?' user-card':''}" style="animation-delay:${i*0.04}s">
+              ${c._user ? `<button class="card-delete" onclick="deleteUserCard('${c._id}')" title="삭제">✕</button>` : ''}
+              <div class="card-head">
+                <div class="card-title">${c.title}</div>
+                <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+                  ${c._user ? '<span class="tag tag-user">추가됨</span>' : ''}
+                  <span class="pri-badge b${c.pri}">${PRI_LABEL[c.pri]}</span>
+                </div>
+              </div>
+              <div class="card-body">${c.body}</div>
+              <div class="tags">
+                <span class="tag ${c.type==='new'?'tag-new':'tag-enhance'}">${c.type==='new'?'신규':'고도화'}</span>
+              </div>
+              <div class="reason">
+                <span class="reason-label">우선순위 근거</span>
+                ${c.reason}
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function setTab(btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function filterAll(btn)    { currentFilter={type:'all'}; setTab(btn); renderCards(DATA); }
+function filterPri(p, btn) { currentFilter={type:'pri',value:p}; setTab(btn); renderCards(DATA.filter(d=>d.pri===p)); }
+function filterCat(c, btn) { currentFilter={type:'cat',value:c}; setTab(btn); renderCards(DATA.filter(d=>d.cat===c)); }
+
+function openModal()  { document.getElementById('modalOverlay').classList.add('open'); }
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); document.getElementById('featureForm').reset(); }
+function handleOverlayClick(e) { if (e.target === e.currentTarget) closeModal(); }
+
+function submitForm(e) {
+  e.preventDefault();
+  const item = {
+    _user: true,
+    _id: 'u_' + Date.now(),
+    title:  document.getElementById('f-title').value.trim(),
+    cat:    document.getElementById('f-cat').value,
+    pri:    parseInt(document.getElementById('f-pri').value),
+    type:   document.getElementById('f-type').value,
+    body:   document.getElementById('f-body').value.trim(),
+    reason: document.getElementById('f-reason').value.trim(),
+  };
+  USER_DATA.push(item);
+  saveUserData();
+  DATA = [...BASE_DATA, ...USER_DATA];
+  closeModal();
+  renderCards(getFilteredData());
+}
+
+loadUserData();
+renderCards(DATA);
+</script>
+</body>
+</html>
