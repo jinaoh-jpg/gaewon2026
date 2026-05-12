@@ -664,6 +664,7 @@ body {
 
 <script>
 let editingId = null;
+let DELETED_BASE_IDS = [];
 
 const BASE_DATA = [
   {cat:'doctor', title:'개원 프로필 설정', pri:1, type:'enhance',
@@ -775,17 +776,24 @@ BASE_DATA.forEach((item, i) => { item._id = 'b_' + i; });
 
 function rebuildData() {
   const editedBaseIds = new Set(USER_DATA.filter(d => d._editOf).map(d => d._editOf));
-  DATA = [...BASE_DATA.filter(d => !editedBaseIds.has(d._id)), ...USER_DATA];
+  const deletedSet = new Set(DELETED_BASE_IDS);
+  DATA = [...BASE_DATA.filter(d => !editedBaseIds.has(d._id) && !deletedSet.has(d._id)), ...USER_DATA];
 }
 
 function loadUserData() {
   try { USER_DATA = JSON.parse(localStorage.getItem('gaewon_features') || '[]'); }
   catch(e) { USER_DATA = []; }
+  try { DELETED_BASE_IDS = JSON.parse(localStorage.getItem('gaewon_deleted_base') || '[]'); }
+  catch(e) { DELETED_BASE_IDS = []; }
   rebuildData();
 }
 
 function saveUserData() {
   localStorage.setItem('gaewon_features', JSON.stringify(USER_DATA));
+}
+
+function saveDeletedBaseIds() {
+  localStorage.setItem('gaewon_deleted_base', JSON.stringify(DELETED_BASE_IDS));
 }
 
 function getFilteredData() {
@@ -794,10 +802,19 @@ function getFilteredData() {
   return DATA;
 }
 
-function deleteUserCard(id) {
+function deleteCard(id) {
   if (!confirm('이 기능 카드를 삭제하시겠습니까?')) return;
-  USER_DATA = USER_DATA.filter(d => d._id !== id);
-  saveUserData();
+  const item = DATA.find(d => d._id === id);
+  if (!item) return;
+  if (item._user) {
+    USER_DATA = USER_DATA.filter(d => d._id !== id);
+    saveUserData();
+  } else {
+    if (!DELETED_BASE_IDS.includes(id)) DELETED_BASE_IDS.push(id);
+    saveDeletedBaseIds();
+    USER_DATA = USER_DATA.filter(d => d._editOf !== id);
+    saveUserData();
+  }
   rebuildData();
   renderCards(getFilteredData());
 }
@@ -833,7 +850,7 @@ function renderCards(items) {
                 <button class="card-action-btn edit" onclick="openEditModal('${c._id}')" title="편집">
                   <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M8.5 1L11 3.5L4 10.5H1.5V8L8.5 1Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
                 </button>
-                ${c._user ? `<button class="card-action-btn delete" onclick="deleteUserCard('${c._id}')" title="삭제">✕</button>` : ''}
+                <button class="card-action-btn delete" onclick="deleteCard('${c._id}')" title="삭제">✕</button>
               </div>
               <div class="card-head">
                 <div class="card-title">${c.title}</div>
